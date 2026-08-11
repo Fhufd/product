@@ -1,0 +1,283 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhinesh Shopping Cart</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#0077cc;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cart{
+    background:white;
+    color:#0077cc;
+    padding:10px 20px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:30px;
+}
+
+.card{
+    width:250px;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+    text-align:center;
+}
+
+.price{
+    color:red;
+    font-size:22px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#0077cc;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+.remove-btn{
+    background:red;
+}
+
+.remove-btn:hover{
+    background:darkred;
+}
+
+.cart-box{
+    width:90%;
+    margin:30px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+.total{
+    margin-top:20px;
+    text-align:right;
+    font-size:22px;
+    font-weight:bold;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Dhinesh shopping.com</h1>
+
+<div class="cart">
+🛒 Cart : <span id="count">0</span>
+</div>
+</header>
+
+
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
+<div class="card-content">
+<h3>Running Shoes</h3>
+<p class="price">₹399</p>
+<button onclick="addCart('Running Shoes',399)">Add to Cart</button>
+</div>
+</div>
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500">
+<div class="card-content">
+<h3>T-Shirt</h3>
+<p class="price">₹199</p>
+<button onclick="addCart('T-Shirt',199)">Add to Cart</button>
+</div>
+</div>
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1581605405669-fcdf81165afa?w=500">
+<div class="card-content">
+<h3>Backpack</h3>
+<p class="price">₹429</p>
+<button onclick="addCart('Backpack',429)">Add to Cart</button>
+</div>
+</div>
+
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500">
+<div class="card-content">
+<h3>Jacket</h3>
+<p class="price">₹877</p>
+<button onclick="addCart('Jacket',877)">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+
+<div class="cart-box">
+
+<h2>Shopping Cart</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="cartItems">
+</tbody>
+
+</table>
+
+
+<div class="total">
+Total: ₹<span id="total">0</span>
+</div>
+
+</div>
+
+
+<footer>
+dhinesh shopping.com
+</footer>
+
+
+<script>
+
+let count = 0;
+let total = 0;
+
+
+function addCart(product, price){
+
+count++;
+
+document.getElementById("count").innerHTML = count;
+
+
+let row = document.createElement("tr");
+
+
+row.innerHTML = `
+<td>${product}</td>
+<td>₹${price.toLocaleString('en-IN')}</td>
+<td>
+<button class="remove-btn" onclick="removeCart(this,${price})">
+Remove
+</button>
+</td>
+`;
+
+
+document.getElementById("cartItems").appendChild(row);
+
+
+total += price;
+
+
+document.getElementById("total").innerHTML =
+total.toLocaleString('en-IN');
+
+}
+
+
+
+function removeCart(button, price){
+
+let row = button.parentElement.parentElement;
+
+row.remove();
+
+
+count--;
+
+total -= price;
+
+
+document.getElementById("count").innerHTML = count;
+
+document.getElementById("total").innerHTML =
+total.toLocaleString('en-IN');
+
+}
+
+</script>
+
+
+</body>
+</html>
+```
